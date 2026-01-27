@@ -1,0 +1,934 @@
+<!DOCTYPE HTML>
+
+
+<!--
+
+
+	Escape Velocity by HTML5 UP
+
+
+	html5up.net | @ajlkn
+
+
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+
+
+-->
+
+
+<html>
+
+
+	<head>
+
+
+		<title>Care J</title>
+
+
+		<meta charset="utf-8" />
+
+
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+
+		<link rel="stylesheet" href="{{ url_for('static', filename='./assets/css/main.css') }}" />
+
+
+		<link rel="stylesheet" href="{{ url_for('static', filename='./assets/css/TestPageCustom.css') }}" />
+
+
+		<link rel="icon" href="{{ url_for('static', filename='./images/carej.png') }}"/>
+
+
+
+
+
+
+
+
+		<style>
+
+
+			@font-face {
+
+
+				font-family: 'TheJamsil5Bold';
+
+
+				src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/TheJamsil5Bold.woff2') format('woff2');
+
+
+				font-weight: 700;
+
+
+				font-style: normal;
+
+
+			}
+
+
+
+
+
+			body { font-family: 'TheJamsil5Bold'; }
+
+
+
+
+
+		</style>
+
+
+
+
+
+		<!-- aos : fade in effect at scroll up -->
+
+
+		<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+
+	</head>
+
+
+
+
+
+	<body class="no-sidebar is-preload">
+
+
+		<div id="page-wrapper">
+
+
+
+
+
+			<!-- Header -->
+
+
+				<section id="header" class="wrapper">
+
+
+
+
+
+					<!-- Logo -->
+
+
+						<div id="logo">
+
+
+							<h1>음식 추천</h1>
+
+
+						</div>
+
+
+
+
+
+					<!-- Nav 메뉴바 시작 -->
+
+
+					<nav id="nav">
+
+
+						<ul>
+
+
+							<li><a href="/">Home</a></li>
+
+
+							<li>
+
+
+								<a href="/mv_mental">멘탈 케어</a>
+
+
+								<ul>
+
+
+									<li><a href="/mv_depression">우울증 검사</a></li>
+
+
+									<li><a href="/mv_selfEsteem">자존감 검사</a></li>
+
+
+								</ul>
+
+
+							</li>
+
+
+							<li class="current"><a href="/mv_health">신체 케어</a></li>
+
+
+							<li><a href="/chatbot">J와 대화하기</a></li>
+
+
+							<li><a href="/mv_map">상담 센터 찾기</a></li>
+
+
+							<li><a href="/mv_status">마이 페이지</a></li>
+
+
+						</ul>
+
+
+					</nav>
+
+
+					<!-- Nav 메뉴바 끝 -->
+
+
+
+
+
+				</section>
+
+
+
+
+
+			<!-- Main -->
+
+
+				<div id="main" class="wrapper style2">
+
+
+					
+
+
+					<div class="container">
+
+
+
+
+
+						<!-- Content -->
+
+
+							<div id="content" class="single-item">
+
+
+								<article class="box post">
+
+
+									
+
+
+									<form id="recommendation-form" method="POST" action="/health/get_food_choice">
+
+
+										<label for="category">식품 분류:</label>
+
+
+										<select name="category" id="category" required>
+
+
+											<!-- 드롭다운 메뉴 내용 -->
+
+
+										</select><br><br>
+
+
+
+
+
+										<label for="subcategory_choice">식품상세분류 선택:</label>
+
+
+										<select name="subcategory_choice" id="subcategory_choice" required>
+
+
+											<!-- 드롭다운 메뉴 내용 -->
+
+
+										</select><br><br>
+
+
+
+
+
+										<label for="food_choice">선택할 식품:</label>
+
+
+										<select name="food_choice" id="food_choice" required>
+
+
+											<!-- 드롭다운 메뉴 내용 -->
+
+
+										</select><br><br>
+
+
+
+
+
+										<input type="submit" value="추천 식품 찾기">
+
+
+									</form>
+
+
+
+
+
+
+
+
+									<!-- 결과 출력 영역 -->
+
+
+									<div id="result-container"></div>
+
+
+								</article>
+
+
+							</div>
+
+
+					</div>
+
+
+				</div>
+
+
+
+
+
+			<!-- Footer -->
+
+
+			<section id="footer" class="wrapper">
+
+
+				<div class="title">About Care J</div>
+
+
+				<div class="container">
+
+
+					<header class="style1">
+
+
+						<h2>케어제이에 대해서 소개해드릴게요!</h2>
+
+
+						<p>
+
+
+							자가진단 등을 통해 멘탈, 신체적 건강을 모두 아우르는 케어 웹서비스로,<br />
+
+
+							여러분의 건강을 함께 지켜나가기 위해 노력할게요! 😊
+
+
+						</p>
+
+
+					</header>
+
+
+					<div class="row">
+
+
+						<div class="col-12 col-12-medium">
+
+
+
+
+
+							<!-- Contact -->
+
+
+								<section class="feature-list small">
+
+
+									<div class="row">
+
+
+										<div class="col-6 col-12-small">
+
+
+											<section>
+
+
+												<h3 style="color: white !important;">오다정</h3>
+
+
+												<p>
+
+
+													광운대학교 정보융합학부<br />
+
+
+													2019204062<br />
+
+
+													당뇨병 환자 맞춤형 음식 추천시스템 개발<br />
+
+
+													Backend 연결<br />
+
+
+												</p>
+
+
+											</section>
+
+
+										</div>
+
+
+										<div class="col-6 col-12-small">
+
+
+											<section>
+
+
+												<h3 style="color: white !important;">박소정</h3>
+
+
+												<p>
+
+
+													광운대학교 정보융합학부<br />
+
+
+													2019204063<br />
+
+
+													챗봇, 센터찾기, 마이페이지 화면 구현<br />
+
+
+												</p>
+
+
+											</section>
+
+
+										</div>
+
+
+										<div class="col-6 col-12-small">
+
+
+											<section>
+
+
+												<h3 style="color: white !important;">윤정인</h3>
+
+
+												<p>
+
+
+													광운대학교 정보융합학부<br />
+
+
+													2019204064<br />
+
+
+													메인화면, 멘탈테스트 화면 구현 및 개발<br />
+
+
+													DB 구축 및 연결<br />
+
+
+												</p>
+
+
+											</section>
+
+
+										</div>
+
+
+										<div class="col-6 col-12-small">
+
+
+											<section>
+
+
+												<h3 style="color: white !important;">장혜민</h3>
+
+
+												<p>
+
+
+													광운대학교 정보융합학부<br />
+
+
+													2019204080<br />
+
+
+													감정 유사도에 따른 챗봇<br />
+
+
+													BackEnd 연결<br />
+
+
+												</p>
+
+
+											</section>
+
+
+										</div>
+
+
+										<div class="col-6 col-12-small">
+
+
+											<section>
+
+
+												<h3 style="color: white !important;">주예원</h3>
+
+
+												<p>
+
+
+													광운대학교 정보융합학부<br />
+
+
+													2019204025<br />
+
+
+													시각화(태블로)<br />
+
+
+													로그인/회원가입 화면 구현<br />
+
+
+												</p>
+
+
+											</section>
+
+
+										</div>
+
+
+										
+
+
+									</div>
+
+
+								</section>
+
+
+
+
+
+						</div>
+
+
+					</div>
+
+
+					<div id="copyright">
+
+
+						<ul>
+
+
+							<li>&copy; Care J</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+
+
+						</ul>
+
+
+					</div>
+
+
+				</div>
+
+
+			</section>
+
+
+
+
+
+		</div>
+
+
+
+
+
+		<!-- Scripts -->
+
+
+
+
+
+		<script src="{{ url_for('static', filename='./assets/js/jquery.min.js') }}"></script>
+
+
+		<script src="{{ url_for('static', filename='./assets/js/jquery.dropotron.min.js') }}"></script>
+
+
+		<script src="{{ url_for('static', filename='./assets/js/browser.min.js') }}"></script>
+
+
+		<script src="{{ url_for('static', filename='./assets/js/breakpoints.min.js') }}"></script>
+
+
+		<script src="{{ url_for('static', filename='./assets/js/util.js') }}"></script>
+
+
+		<script src="{{ url_for('static', filename='./assets/js/main.js') }}"></script>
+
+
+			
+
+
+
+
+
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+		<!-- 드롭다운 메뉴를 생성하고 업데이트하는 JavaScript 코드 -->
+
+
+		<script>
+
+
+			// 페이지 로드 시에 식품 분류 목록을 가져와서 드롭다운 메뉴에 추가
+
+
+			$(document).ready(function() {
+
+
+				$.ajax({
+
+
+					type: "GET",
+
+
+					url: "/health/get_categories",
+
+
+					success: function(data) {
+
+
+						var categorySelect = $("#category");
+
+
+						categorySelect.empty();
+
+
+						categorySelect.append(new Option("선택하세요", ""));
+
+
+						$.each(data.categories, function(index, category) {
+
+
+							categorySelect.append(new Option(category, category));
+
+
+						});
+
+
+					}
+
+
+				});
+
+
+			});
+
+
+
+
+
+			// 식품 대분류를 선택할 때 해당 대분류에 해당하는 식품 상세분류 목록을 가져와서 추가
+
+
+			$("#category").change(function() {
+
+
+				var selectedCategory = $(this).val();
+
+
+				var subcategorySelect = $("#subcategory_choice");
+
+
+				subcategorySelect.empty();
+
+
+				subcategorySelect.append(new Option("먼저 식품 분류를 선택하세요", ""));
+
+
+
+
+
+				// 선택한 식품 대분류에 해당하는 식품 상세분류 목록을 서버에서 가져와서 추가
+
+
+				$.ajax({
+
+
+					type: "POST",
+
+
+					url: "/health/get_subcategories",
+
+
+					data: JSON.stringify({ category: selectedCategory }),
+
+
+					contentType: "application/json",
+
+
+					success: function(data) {
+
+
+						$.each(data.subcategories, function(index, subcategory) {
+
+
+							subcategorySelect.append(new Option(subcategory, subcategory));
+
+
+						});
+
+
+					}
+
+
+				});
+
+
+			});
+
+
+
+
+
+			// 식품 상세분류를 선택할 때 해당 상세분류에 해당하는 식품 목록을 가져와서 추가
+
+
+			$("#subcategory_choice").change(function() {
+
+
+				var selectedSubcategory = $(this).val();
+
+
+				var foodSelect = $("#food_choice");
+
+
+				foodSelect.empty();
+
+
+				foodSelect.append(new Option("먼저 식품 상세분류를 선택하세요", ""));
+
+
+
+
+
+				// 선택한 식품 상세분류에 해당하는 식품 목록을 서버에서 가져와서 추가
+
+
+				$.ajax({
+
+
+					type: "POST",
+
+
+					url: "/health/get_foods",
+
+
+					data: JSON.stringify({ subcategory_choice: selectedSubcategory }),
+
+
+					contentType: "application/json",
+
+
+					success: function(data) {
+
+
+						$.each(data.food_options, function(index, food) {
+
+
+							foodSelect.append(new Option(food, food));
+
+
+						});
+
+
+					}
+
+
+				});
+
+
+			});
+
+
+
+
+
+			// "추천 식품 찾기" 버튼 클릭 시 실행되는 함수
+
+
+			$("#recommendation-form").submit(function(event) {
+
+
+				event.preventDefault(); // 폼 제출을 방지하여 페이지 새로고침을 막습니다.
+
+
+
+
+
+				// 선택된 식품 대분류, 상세분류, 식품을 가져옵니다.
+
+
+				var selectedCategory = $("#category").val();
+
+
+				var selectedSubcategory = $("#subcategory_choice").val();
+
+
+				var selectedFood = $("#food_choice").val();
+
+
+
+
+
+				// AJAX 요청을 통해 서버에 선택된 식품 정보를 전송합니다.
+
+
+				$.ajax({
+
+
+					type: "POST",
+
+
+					url: "/health/get_food_choice",
+
+
+					data: JSON.stringify({
+
+
+						category: selectedCategory,
+
+
+						subcategory_choice: selectedSubcategory,
+
+
+						food_choice: selectedFood
+
+
+					}),
+
+
+					contentType: "application/json", // Content-Type을 application/json으로 설정
+
+
+					success: function(data) {
+
+
+						// 서버에서 반환된 추천 결과를 사용하여 결과를 표시합니다.
+
+
+						var recommendations = data.recommendations;
+
+
+						var resultContainer = $("#result-container");
+
+
+						resultContainer.empty(); // 이전 결과를 지웁니다.
+
+
+
+
+
+						if (recommendations.length > 0) {
+
+
+							// 추천된 식품들을 목록으로 표시합니다.
+
+
+							var recommendationList = $("<ul>");
+
+
+							$.each(recommendations, function(index, recommendation) {
+
+
+								recommendationList.append($("<li>").text(recommendation));
+
+
+							});
+
+
+							resultContainer.append($("<h2>").text("추천 식품 목록:"));
+
+
+							resultContainer.append(recommendationList);
+
+
+						} else {
+
+
+							// 추천된 식품이 없는 경우 메시지를 표시합니다.
+
+
+							resultContainer.append($("<p>").text("추천된 식품이 없습니다."));
+
+
+						}
+
+
+					}
+
+
+				});
+
+
+			});
+
+
+		</script>
+
+
+
+
+
+
+
+
+			
+
+
+			<!-- aos library -->
+
+
+			<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+
+			<script>
+
+
+			  AOS.init();
+
+
+			</script>
+
+
+
+
+
+			<script src="{{ url_for('static', filename='./assets/js/testPageCustom.js') }}"></script>
+
+
+
+
+
+	</body>
+
+
+</html>
