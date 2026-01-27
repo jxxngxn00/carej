@@ -9,7 +9,7 @@ import os
 
 load_dotenv()
 SUPABASE_URL = os.environ.get("SUPABASE_URL")
-SUPABASE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY")  # 서버에서만
+SUPABASE_KEY = os.environ.get("SUPABASE_ANON_KEY")  # 서버에서만
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 class User():
