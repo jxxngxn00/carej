@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,7 @@ def _data_dir():
 def _meal_file():
     data_dir = _data_dir()
     candidates = [
-        "캡스톤_식단추천.xlsx",
+        "???_????.xlsx",
         "capstone_meal.xlsx",
         "meal_data.xlsx",
         "meal.xlsx",
@@ -23,7 +24,6 @@ def _meal_file():
         path = data_dir / name
         if path.exists():
             return path
-    # fallback: any xlsx except subset_data
     for path in data_dir.glob("*.xlsx"):
         if path.name != "subset_data.xlsx" and not path.name.startswith("~$"):
             return path
@@ -46,18 +46,16 @@ def recommend_meals(request_data):
 
     data = pd.read_excel(path).fillna(0)
 
-    # columns
-    col_cal = _col(data, ["칼로리", "열량", "??e￡¨i¹¼e¡œe|?"], fallback_idx=0)
-    col_type = _col(data, ["메뉴구분", "식단구분", "eⓒ”e‰´eμ￢e¶?"], fallback_idx=1)
-    col_menu = [_col(data, [f"메뉴{i}", f"메뉴{i}번", f"eⓒ”e‰´{i}"], fallback_idx=2 + (i - 1)) for i in range(1, 7)]
+    col_cal = _col(data, ["???", "??"], fallback_idx=0)
+    col_type = _col(data, ["????", "????"], fallback_idx=1)
+    col_menu = [_col(data, [f"??{i}", f"??{i}?"], fallback_idx=2 + (i - 1)) for i in range(1, 7)]
 
-    col_meat = _col(data, ["육류", "?¡e￥?"], fallback_idx=8)
-    col_fish = _col(data, ["어류", "?´e￥?"], fallback_idx=9)
-    col_noodles = _col(data, ["면류", "eⓒ´e￥?"], fallback_idx=10)
-    col_rice = _col(data, ["밥류", "e°￥e￥?"], fallback_idx=11)
-    col_spicy = _col(data, ["매운맛", "e§¤i?´e§?"], fallback_idx=12)
+    col_meat = _col(data, ["??"], fallback_idx=8)
+    col_fish = _col(data, ["??"], fallback_idx=9)
+    col_noodles = _col(data, ["??"], fallback_idx=10)
+    col_rice = _col(data, ["??"], fallback_idx=11)
+    col_spicy = _col(data, ["???"], fallback_idx=12)
 
-    # request
     try:
         preference_meat = int(request_data.get("preference_meat", 0))
         preference_fish = int(request_data.get("preference_fish", 0))
@@ -71,22 +69,22 @@ def recommend_meals(request_data):
     except (TypeError, ValueError):
         return {"error": "invalid_input"}
 
-    if gender not in {"남성", "여성", "?¨i?±", "??i?±"}:
+    if gender not in {"??", "??"}:
         return {"error": "invalid_gender"}
 
     if height <= 0 or weight <= 0:
         return {"error": "invalid_height_weight"}
 
-    if gender in {"남성", "?¨i?±"}:
+    if gender == "??":
         standard_weight = (height / 100) ** 2 * 22
     else:
         standard_weight = (height / 100) ** 2 * 21
 
-    if activity_level in {"가벼운 운동", "e°€e²¼i?´ ?œe?™"}:
+    if activity_level == "??? ??":
         calorie_range = (standard_weight * 25, standard_weight * 30)
-    elif activity_level in {"중간정도 운동", "i¤‘i|????œe?™"}:
+    elif activity_level == "???? ??":
         calorie_range = (standard_weight * 30, standard_weight * 35)
-    elif activity_level in {"심한 운동", "?￢i?œ ?œe?™"}:
+    elif activity_level == "?? ??":
         calorie_range = (standard_weight * 35, standard_weight * 40)
     else:
         return {"error": "invalid_activity"}
@@ -104,8 +102,7 @@ def recommend_meals(request_data):
 
     filtered_data = data[[col_cal, col_type, *col_menu, col_meat, col_fish, col_noodles, col_rice, col_spicy]]
 
-    # meal types
-    meal_types = ["아침", "점심", "저녁", "??i¹¨", "??i?￢", "?€??"]
+    meal_types = ["??", "??", "??"]
     filtered_data_meals = filtered_data[filtered_data[col_type].isin(meal_types)]
 
     filtered_data_meals = filtered_data_meals[
@@ -137,10 +134,8 @@ def recommend_meals(request_data):
         )
     ]
 
-    # recommend
     recommended_meals = []
-    meal_types_primary = ["아침", "점심", "저녁", "??i¹¨", "??i?￢", "?€??"]
-    for meal_type in meal_types_primary[:3]:
+    for meal_type in meal_types:
         filtered_meals_type = filtered_data_meals[filtered_data_meals[col_type] == meal_type]
         if len(filtered_meals_type) > 0:
             random_meal_index = np.random.randint(0, len(filtered_meals_type))
@@ -149,7 +144,7 @@ def recommend_meals(request_data):
     if not recommended_meals:
         return {"error": "no_recommendations"}
 
-    result_lines = ["=== 추천 식단 ==="]
+    result_lines = ["=== ?? ?? ==="]
     for i, meal in enumerate(recommended_meals):
         menu = [meal[m] for m in col_menu]
         menu_str = ", ".join([m for m in map(str, menu) if m != "0" and m != "nan"])

@@ -94,9 +94,22 @@ def login():
         return jsonify({"error": "missing_fields"}), 400
 
     result = models.User.login(user_id, user_password)
-    if result:
-        session["user_name"] = result[0][1]
-        session["user_email"] = result[0][0]
+    user_row = None
+    if hasattr(result, "data"):
+        user_row = result.data[0] if result.data else None
+    elif result:
+        row = result[0]
+        if isinstance(row, dict):
+            user_row = row
+        elif isinstance(row, (list, tuple)) and len(row) >= 2:
+            user_row = {
+                "user_email": row[0],
+                "user_name": row[1],
+            }
+
+    if user_row:
+        session["user_name"] = user_row.get("user_name")
+        session["user_email"] = user_row.get("user_email")
         return jsonify({"ok": True})
     return jsonify({"error": "invalid_credentials"}), 401
 

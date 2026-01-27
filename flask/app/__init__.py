@@ -6,6 +6,7 @@ from flask_caching import Cache
 from .config import Config
 from .routes.web import web_bp
 from .routes.api import api_bp
+from .routes.health import health_bp
 
 
 def create_app():
@@ -16,6 +17,7 @@ def create_app():
         static_folder=os.path.join(base_dir, "static"),
     )
     app.config.from_object(Config)
+    app.json.ensure_ascii = False
 
     # extensions
     CORS(app)
@@ -23,5 +25,6 @@ def create_app():
 
     app.register_blueprint(web_bp)
     app.register_blueprint(api_bp, url_prefix="/api")
+    app.register_blueprint(health_bp, url_prefix="/health")
 
     return app

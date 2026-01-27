@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from functools import lru_cache
 from pathlib import Path
 
@@ -30,13 +31,13 @@ def _col(df, candidates, fallback_idx=None):
 
 
 def _columns(df):
-    col_category = _col(df, ["식품대분류", "??i’??€e¶?e￥?"], fallback_idx=0)
-    col_subcategory = _col(df, ["식품소분류", "??i’???i?¸e¶?e￥?"], fallback_idx=1)
-    col_food = _col(df, ["식품명", "??i’?eª?"], fallback_idx=2)
-    col_fat = _col(df, ["지방(g)", "i§€e°?g)"], fallback_idx=3)
-    col_carb = _col(df, ["탄수화물(g)", "??i???”e￢¼(g)"], fallback_idx=4)
-    col_protein = _col(df, ["단백질(g)", "?¨e°±i§?g)"], fallback_idx=5)
-    col_gl = _col(df, ["GL지수", "GLi§€??"], fallback_idx=6)
+    col_category = _col(df, ["?????"], fallback_idx=0)
+    col_subcategory = _col(df, ["??????", "?????"], fallback_idx=1)
+    col_food = _col(df, ["???"], fallback_idx=2)
+    col_fat = _col(df, ["??(g)"], fallback_idx=3)
+    col_carb = _col(df, ["????(g)"], fallback_idx=4)
+    col_protein = _col(df, ["???(g)"], fallback_idx=5)
+    col_gl = _col(df, ["GL??"], fallback_idx=6)
     return col_category, col_subcategory, col_food, col_fat, col_carb, col_protein, col_gl
 
 
@@ -61,7 +62,7 @@ def get_foods(subcategory_choice):
 
 def get_recommendations(food_choice):
     df = _load_df()
-    col_category, col_subcategory, col_food, col_fat, col_carb, col_protein, col_gl = _columns(df)
+    _, col_subcategory, col_food, col_fat, col_carb, col_protein, col_gl = _columns(df)
 
     features = df[[col_fat, col_carb, col_protein]].values
     selected_food_details = df[df[col_food] == food_choice]

@@ -1,6 +1,7 @@
 import os
 import psycopg2
 from flask import session
+from supabase import create_client
 
 
 def _get_conn():
@@ -17,6 +18,14 @@ def _get_conn():
     )
 
 
+def _get_supabase():
+    url = os.getenv("SUPABASE_URL")
+    key = os.getenv("SUPABASE_ANON_KEY")
+    if url and key:
+        return create_client(url, key)
+    return None
+
+
 class User:
     def __init__(self, user_email, user_name, user_password, user_birth, user_gender, user_phone, user_id):
         self.user_email = user_email
@@ -28,6 +37,20 @@ class User:
         self.user_id = user_id
 
     def signup(self):
+        supabase = _get_supabase()
+        if supabase:
+            return supabase.table("users").insert(
+                {
+                    "user_email": self.user_email,
+                    "user_name": self.user_name,
+                    "user_password": self.user_password,
+                    "user_birth": self.user_birth,
+                    "user_gender": self.user_gender,
+                    "user_phone": self.user_phone,
+                    "user_id": self.user_id,
+                }
+            ).execute()
+
         query = """
             INSERT INTO users (user_email, user_name, user_password, user_birth, user_gender, user_phone, user_id)
             VALUES (%s, %s, %s, %s, %s, %s, %s)
@@ -51,6 +74,16 @@ class User:
 
     @staticmethod
     def login(user_id, password):
+        supabase = _get_supabase()
+        if supabase:
+            return (
+                supabase.table("users")
+                .select("*")
+                .eq("user_id", user_id)
+                .eq("user_password", password)
+                .execute()
+            )
+
         query = """SELECT * FROM users WHERE user_id=%s AND user_password=%s"""
         account = (user_id, password)
         conn = _get_conn()
@@ -63,6 +96,17 @@ class User:
 
     @staticmethod
     def insert_d(test, test_result, test_explain):
+        supabase = _get_supabase()
+        if supabase:
+            return supabase.table("mental").insert(
+                {
+                    "test": test,
+                    "test_result": test_result,
+                    "test_explain": test_explain,
+                    "user_email": session["user_email"],
+                }
+            ).execute()
+
         query = """
             INSERT INTO mental (test, test_result, test_explain, user_email)
             VALUES (%s, %s, %s, %s)
@@ -78,6 +122,16 @@ class User:
 
     @staticmethod
     def select_test_result(test, user_email):
+        supabase = _get_supabase()
+        if supabase:
+            return (
+                supabase.table("mental")
+                .select("test, test_result, test_explain, test_date")
+                .eq("test", test)
+                .eq("user_email", user_email)
+                .execute()
+            )
+
         query = """
             SELECT test, test_result, test_explain, test_date
             FROM mental
