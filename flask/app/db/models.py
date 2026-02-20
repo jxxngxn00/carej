@@ -2,6 +2,9 @@ import os
 import psycopg2
 from flask import session
 from supabase import create_client
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def _get_conn():

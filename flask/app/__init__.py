@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from flask import Flask
 from flask_cors import CORS
 from flask_caching import Cache
@@ -10,6 +11,7 @@ from .routes.health import health_bp
 
 
 def create_app():
+    load_dotenv()
     base_dir = os.path.dirname(os.path.dirname(__file__))
     app = Flask(
         __name__,
