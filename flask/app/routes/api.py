@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, session
+﻿from flask import Blueprint, request, jsonify, session
 
 from ..services.chatbot_service import get_chatbot_answer
 from ..services.meal_service import recommend_meals
@@ -11,6 +11,36 @@ from ..services.health_service import (
 from ..db import models
 
 api_bp = Blueprint("api", __name__)
+
+
+def _rows(result):
+    if hasattr(result, "data"):
+        return result.data or []
+    return result or []
+
+
+def _normalize_rows(rows):
+    normalized = []
+    for row in rows:
+        if isinstance(row, dict):
+            normalized.append(
+                {
+                    "test": row.get("test"),
+                    "test_result": row.get("test_result"),
+                    "test_explain": row.get("test_explain"),
+                    "test_date": row.get("test_date"),
+                }
+            )
+        else:
+            normalized.append(
+                {
+                    "test": row[0] if len(row) > 0 else None,
+                    "test_result": row[1] if len(row) > 1 else None,
+                    "test_explain": row[2] if len(row) > 2 else None,
+                    "test_date": row[3] if len(row) > 3 else None,
+                }
+            )
+    return normalized
 
 
 @api_bp.route("/chatbot", methods=["POST"])
@@ -130,3 +160,19 @@ def save_result():
         return jsonify({"error": "unauthorized"}), 401
     models.User.insert_d(data["test"], data["test_result"], data["test_explain"])
     return jsonify({"ok": True})
+
+
+@api_bp.route("/results", methods=["GET"])
+def get_results():
+    if "user_email" not in session:
+        return jsonify({"error": "unauthorized"}), 401
+
+    results_d = models.User.select_test_result("우울증", session["user_email"])
+    results_s = models.User.select_test_result("자존감", session["user_email"])
+
+    return jsonify(
+        {
+            "depression": _normalize_rows(_rows(results_d)),
+            "self_esteem": _normalize_rows(_rows(results_s)),
+        }
+    )

@@ -1,10 +1,12 @@
 ﻿import { useState } from "react";
 import { postJson } from "../lib/api.js";
+import useAuthStore from "../stores/useAuthStore.js";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ user_id: "", user_password: "" });
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null);
+  const login = useAuthStore((state) => state.login);
 
   const onChange = (event) => {
     setForm((prev) => ({ ...prev, [event.target.name]: event.target.value }));
@@ -15,7 +17,9 @@ export default function LoginPage() {
     setStatus(null);
     setError(null);
     try {
-      await postJson("/login", form);
+      const result = await postJson("/login", form);
+      const fallbackUser = { user_id: form.user_id };
+      login(result?.user ?? result ?? fallbackUser);
       setStatus("로그인 완료! 마이페이지에서 결과를 확인할 수 있어요.");
     } catch (err) {
       setError(err.message || "로그인에 실패했어요.");
@@ -62,3 +66,4 @@ export default function LoginPage() {
     </section>
   );
 }
+

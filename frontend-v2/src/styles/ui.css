@@ -28,7 +28,7 @@
 }
 
 .brand-mark {
-  font-family: "Fraunces", serif;
+  font-family: "TMoneyDungunbaram", serif;
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -242,7 +242,6 @@
 
 .card:hover {
   border-color: var(--accent-soft);
-  transform: translateY(-3px);
 }
 
 .card-link {
@@ -466,6 +465,27 @@
   gap: 0.25rem;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--border);
+}
+
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.result-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-list strong {
+  display: block;
+  margin-bottom: 0.35rem;
 }
 
 .map-frame {

@@ -1,4 +1,5 @@
 ﻿import { Link, NavLink, Outlet } from "react-router-dom";
+import useAuthStore from "../stores/useAuthStore.js";
 
 const navItems = [
   { to: "/", label: "홈" },
@@ -6,10 +7,14 @@ const navItems = [
   { to: "/health", label: "몸 케어" },
   { to: "/chatbot", label: "J 챗봇" },
   { to: "/map", label: "상담 센터" },
-  { to: "/status", label: "마이페이지" },
+  { to: "/status", label: "마이페이지", authOnly: true },
 ];
 
 export default function SiteLayout() {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -19,7 +24,9 @@ export default function SiteLayout() {
             <span className="brand-sub">Warm care for mind & body</span>
           </Link>
           <nav className="nav">
-            {navItems.map((item) => (
+            {navItems
+              .filter((item) => !item.authOnly || isAuthenticated)
+              .map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -32,12 +39,28 @@ export default function SiteLayout() {
             ))}
           </nav>
           <div className="header-actions">
-            <Link className="button ghost" to="/login">
-              로그인
-            </Link>
-            <Link className="button" to="/account">
-              회원가입
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <span className="muted">
+                  안녕하세요, {user?.user_name || user?.user_id || "사용자"}님
+                </span>
+                <Link className="button ghost" to="/status">
+                  마이페이지
+                </Link>
+                <button className="button" type="button" onClick={logout}>
+                  로그아웃
+                </button>
+              </>
+            ) : (
+              <>
+                <Link className="button ghost" to="/login">
+                  로그인
+                </Link>
+                <Link className="button" to="/account">
+                  회원가입
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -58,7 +81,9 @@ export default function SiteLayout() {
           <div>
             <h4>바로가기</h4>
             <div className="footer-links">
-              {navItems.map((item) => (
+              {navItems
+                .filter((item) => !item.authOnly || isAuthenticated)
+                .map((item) => (
                 <Link key={item.to} to={item.to}>
                   {item.label}
                 </Link>
@@ -68,10 +93,11 @@ export default function SiteLayout() {
           <div>
             <h4>지원</h4>
             <p>상담센터 안내, 셀프 체크, 식단 추천까지 한곳에서.</p>
-            <p className="footer-note">© 2026 Care J. All rights reserved.</p>
+            <p className="footer-note">ⓒ 2026 Care J. All rights reserved.</p>
           </div>
         </div>
       </footer>
     </div>
   );
 }
+
